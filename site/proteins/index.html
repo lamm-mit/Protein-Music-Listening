@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Proteins in Four Voices · Listening guide</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1070px;margin:0 auto;padding:32px 5vw;color:#142c58;font:16px/1.5 system-ui,sans-serif}
+a{color:#2257a5;text-underline-offset:3px}
+nav,.line{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px}
+h1,h2{color:#080e25;font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(30px,4.4vw,48px);margin:26px 0 10px}
+h2{font-size:24px;margin:0}
+p{margin:6px 0;max-width:82ch}
+main,footer{margin-top:24px}
+button,input{font:inherit;color:#142c58;border:1px solid #8a9ec0;border-radius:4px;padding:8px 12px;background:white;min-height:40px}
+button{cursor:pointer}
+button:hover{background:#e0eaff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #447bfa;outline-offset:2px}
+button[aria-pressed=true]{background:#142c58;color:white;border-color:#142c58}
+button:disabled{opacity:.42;cursor:default}
+#player{background:#f3f7ff;border-top:3px solid #2257a5;padding:20px 24px}
+#player .line,#library .line{justify-content:space-between}
+#place{font-size:15px;color:#2257a5;font-variant-numeric:tabular-nums}
+#work{font:600 clamp(25px,4vw,36px)/1.2 Georgia,serif;color:#080e25;margin:14px 0 2px}
+#detail{font-size:15px}
+.modes{display:flex;gap:8px;align-items:center;font-size:15px}
+audio{width:100%;margin:12px 0 8px;display:block}
+#step{gap:6px;justify-content:flex-start!important}
+#step button{min-height:36px;font-size:14px;padding:5px 12px}
+#step span{font-size:14px;color:#556583;margin-left:auto}
+#library{margin-top:22px}
+#rows{margin:12px 0 18px;border-bottom:1px solid #c7d7f1}
+#rows button{display:grid;grid-template-columns:38px minmax(0,1.3fr) repeat(2,1fr) 92px;align-items:center;width:100%;gap:8px;text-align:left;border:0;border-top:1px solid #c7d7f1;border-radius:0;font-size:15px;padding:10px 12px}
+#rows small{font-size:14px;font-variant-numeric:tabular-nums;color:#556583}
+#rows button[aria-current=true]{background:#e0eaff;box-shadow:inset 4px 0 #2257a5;color:#080e25;font-weight:600}
+#rows b{font-weight:550}
+#rows time{font-variant-numeric:tabular-nums;text-align:right}
+#filter{width:min(230px,100%);font-size:15px}
+footer{font-size:14px;color:#556583}
+footer .line{margin-bottom:14px}
+[hidden]{display:none!important}
+@media(max-width:680px){
+body{padding:18px 4vw}#player{padding:14px}#filter,.modes{width:100%}#step span{margin-left:0;width:100%}
+.modes button{padding:8px;font-size:14px;flex:1}
+#rows button{grid-template-columns:22px 1fr 1fr 64px;gap:6px;padding:10px 6px;font-size:14px}
+#rows small{font-size:12px}#rows .blocks{display:none}
+}
+</style></head>
+<body>
+<nav><a href="../index.html">← Listening guide</a><a href="../Chorales/index.html">Compare Bach and the revoicings</a></nav>
+<header>
+<h1>15 Proteins in Four Voices</h1>
+<p>Each chapter plays the full sequence of one protein chain. Listen for changes in the height of the soprano line, the size of its leaps and how often the voices move together.</p>
+</header>
+<main>
+<section id="player" aria-label="Protein medley">
+<div class="line"><div class="modes"><button id="whole" aria-pressed="true">Full mix · 3:54:32</button><button id="short" aria-pressed="false">Preview · 3:00</button></div><span id="place"></span></div>
+<div id="work" aria-live="polite"></div><p id="detail"></p>
+<audio id="sound" controls preload="metadata" aria-label="15 Proteins in Four Voices" src="PDB-15-four-part.mp3"></audio>
+<div id="step" class="line"><button id="prev">Previous</button><button id="replay">Replay chapter</button><button id="next">Next</button><span>Four voices · Piano · 80 bpm</span></div>
+<p id="issue" role="status"></p>
+</section>
+<section id="library">
+<div class="line"><h2>Chapters</h2><input id="filter" type="search" aria-label="Find a Protein Data Bank entry" placeholder="Find a PDB ID"></div>
+<div id="rows"></div><p id="empty" hidden>No matching protein.</p>
+</section>
+</main>
+<footer>
+<h2>Downloads</h2>
+<p class="line"><a href="PDB-15-four-part.mp3" download>Full MP3</a><a id="clip" href="../S28_audio.mp3" download>Preview</a><a href="tracklist.csv" download>Chapter times and measurements</a><a href="Scores.zip" download>MusicXML and sequences</a></p>
+<p>The 15 chains span 32 to 271 residues. Their 2,336 residues select 589 passages covering all 80 patterns. Each group of four residues contributes a 32-beat passage. A final incomplete group extends the last chord by one beat per remaining letter.</p>
+<p>The preview plays 12 seconds from each piece, starting 24 seconds into the score. Switching to the full mix takes you to the matching moment. The full recording uses eight-second crossfades. The individual MusicXML scores preserve the notes used for exact sequence recovery.</p>
+<p>Markus J. Buehler · GeneralUser GS piano by S. Christian Collins</p>
+</footer>
+<script>
+const data=[{"number":"1","chain":"5YO3.A","start":"0:00:00","start_seconds":0.0,"n":"107","blocks":"27","notes":"3895","seconds":"650.25","stratum":"4","attacks_per_beat":"4.5081","mean_soprano_midi":"71.60287","soprano_step_semitones":"1.82158","fraction_single_entries":"0.2262","gain_db":"6.6","filename":"01-5YO3.A.musicxml","sha256":"f37b2081d76615f3e62daf5c960e1771ccf6cf094ab67db1eb5f7e48000befc2"},{"number":"2","chain":"6Z98.A","start":"0:10:44","start_seconds":644.25,"n":"159","blocks":"40","notes":"5251","seconds":"962.25","stratum":"9","attacks_per_beat":"4.10234","mean_soprano_midi":"70.85074","soprano_step_semitones":"1.79386","fraction_single_entries":"0.21219","gain_db":"6.9","filename":"02-6Z98.A.musicxml","sha256":"ba6301bd6b5eb8a8e26b97e8c4ca65b6d41bfe6b8fd11b66496dd4cb2c1f254e"},{"number":"3","chain":"1C3W.A","start":"0:26:40","start_seconds":1600.5,"n":"222","blocks":"56","notes":"8285","seconds":"1345.5","stratum":"12","attacks_per_beat":"4.62333","mean_soprano_midi":"71.33013","soprano_step_semitones":"1.80083","fraction_single_entries":"0.22068","gain_db":"6.8","filename":"03-1C3W.A.musicxml","sha256":"6c4ce978917c0319f5dda555e853123515c4a415aaee6b8573f13da6f84109f7"},{"number":"4","chain":"8DFR.A","start":"0:49:00","start_seconds":2940.0,"n":"186","blocks":"47","notes":"6911","seconds":"1129.5","stratum":"11","attacks_per_beat":"4.59508","mean_soprano_midi":"70.8663","soprano_step_semitones":"1.81895","fraction_single_entries":"0.24505","gain_db":"6.7","filename":"04-8DFR.A.musicxml","sha256":"51ea1de5ff5b4271555b37456f24bc4fdbad778294033125c9fc20b80252e405"},{"number":"5","chain":"8H0E.A","start":"1:07:44","start_seconds":4063.5,"n":"32","blocks":"8","notes":"1134","seconds":"192.0","stratum":"1","attacks_per_beat":"4.42969","mean_soprano_midi":"70.24992","soprano_step_semitones":"1.78539","fraction_single_entries":"0.19759","gain_db":"6.8","filename":"05-8H0E.A.musicxml","sha256":"bf99c57d93fa9da31e45da669d163853d719ce7fc0bc37dd0b03fbffea7eb452"},{"number":"6","chain":"6G5Y.A","start":"1:10:50","start_seconds":4249.5,"n":"129","blocks":"33","notes":"4684","seconds":"792.75","stratum":"7","attacks_per_beat":"4.43561","mean_soprano_midi":"71.93552","soprano_step_semitones":"1.89749","fraction_single_entries":"0.21333","gain_db":"6.8","filename":"06-6G5Y.A.musicxml","sha256":"cd12ac9ec6ca11f06e8fdd0783c09713ff68ff2a7741444300f418793561a28b"},{"number":"7","chain":"1PSR.A","start":"1:23:56","start_seconds":5036.25,"n":"100","blocks":"25","notes":"3616","seconds":"600.0","stratum":"3","attacks_per_beat":"4.52","mean_soprano_midi":"70.57503","soprano_step_semitones":"1.96551","fraction_single_entries":"0.26078","gain_db":"6.8","filename":"07-1PSR.A.musicxml","sha256":"e1aabf53244640a9bfb2770bceeafdc1b8a1046f8f9936b834d0ec4c74d2b27e"},{"number":"8","chain":"4QYE.A","start":"1:33:50","start_seconds":5630.25,"n":"271","blocks":"68","notes":"9925","seconds":"1634.25","stratum":"15","attacks_per_beat":"4.56112","mean_soprano_midi":"71.17655","soprano_step_semitones":"1.83058","fraction_single_entries":"0.22433","gain_db":"6.7","filename":"08-4QYE.A.musicxml","sha256":"0919ccfbd6a762825d267beac67f4a10ee1ff7e4890a1e34f51bbbf32dd5e414"},{"number":"9","chain":"3KTR.A","start":"2:00:58","start_seconds":7258.5,"n":"81","blocks":"21","notes":"2910","seconds":"504.75","stratum":"2","attacks_per_beat":"4.33036","mean_soprano_midi":"70.50271","soprano_step_semitones":"1.7477","fraction_single_entries":"0.22442","gain_db":"6.8","filename":"09-3KTR.A.musicxml","sha256":"6b0971986b6e690f464ebc756c7c517bbc23c967e29d78ced49d45f951c54b08"},{"number":"10","chain":"191L.A","start":"2:09:17","start_seconds":7757.25,"n":"164","blocks":"41","notes":"6091","seconds":"984.0","stratum":"10","attacks_per_beat":"4.64253","mean_soprano_midi":"71.05625","soprano_step_semitones":"1.86512","fraction_single_entries":"0.23108","gain_db":"6.7","filename":"10-191L.A.musicxml","sha256":"641d84941fb2d5e6296b4a6db785b88fccc908c44a006bd18971fe9c8f97cd3f"},{"number":"11","chain":"2RQM.A","start":"2:25:35","start_seconds":8735.25,"n":"141","blocks":"36","notes":"5105","seconds":"864.75","stratum":"8","attacks_per_beat":"4.43142","mean_soprano_midi":"71.4601","soprano_step_semitones":"1.82514","fraction_single_entries":"0.24468","gain_db":"6.8","filename":"11-2RQM.A.musicxml","sha256":"3c2ed17f064509c55b65e270955f974fe13b9ca2fdfba8c4110358b44de32d9e"},{"number":"12","chain":"5CEM.A","start":"2:39:54","start_seconds":9594.0,"n":"252","blocks":"63","notes":"9122","seconds":"1512.0","stratum":"14","attacks_per_beat":"4.5248","mean_soprano_midi":"71.03627","soprano_step_semitones":"1.86428","fraction_single_entries":"0.22628","gain_db":"6.7","filename":"12-5CEM.A.musicxml","sha256":"e62088e26fcea471b5ccd108359d0e44971d456fc9a5a1b1373a841b17fa26e7"},{"number":"13","chain":"8TIM.A","start":"3:05:00","start_seconds":11100.0,"n":"247","blocks":"62","notes":"8896","seconds":"1490.25","stratum":"13","attacks_per_beat":"4.48387","mean_soprano_midi":"70.91681","soprano_step_semitones":"1.83487","fraction_single_entries":"0.25752","gain_db":"6.8","filename":"13-8TIM.A.musicxml","sha256":"5c538ebe2bc85bcbd5c5ac985afdd169e59aa9d160133a860cfa8073b8d45679"},{"number":"14","chain":"2NT4.A","start":"3:29:44","start_seconds":12584.25,"n":"126","blocks":"32","notes":"4790","seconds":"769.5","stratum":"6","attacks_per_beat":"4.67773","mean_soprano_midi":"71.51461","soprano_step_semitones":"1.80356","fraction_single_entries":"0.22192","gain_db":"6.7","filename":"14-2NT4.A.musicxml","sha256":"504e9e12cfd5482f1535cbf4c305bf783de3e0b84c34f9ddda5553ced676ed44"},{"number":"15","chain":"6M2G.B","start":"3:42:28","start_seconds":13347.75,"n":"119","blocks":"30","notes":"4377","seconds":"722.25","stratum":"5","attacks_per_beat":"4.55938","mean_soprano_midi":"71.06155","soprano_step_semitones":"1.86877","fraction_single_entries":"0.20286","gain_db":"6.8","filename":"15-6M2G.B.musicxml","sha256":"e75e128afa8cb7c9afe0fac38d30a439472f7fe7f7bf8a09aa018f07c5f40c3d"}];
+const el=id=>document.getElementById(id);
+const sound=el('sound'), list=el('rows');
+let short=false, index=-1;
+const start=i=>short?12*i:data[i].start_seconds;
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function setIndex(i){
+ if(index===i)return;
+ index=i;
+ const c=data[i], pair=c.chain.split('.');
+ el('work').textContent=pair[0]+' · Chain '+pair[1];
+ el('place').textContent='Chapter '+(i+1)+' of '+data.length;
+ el('detail').textContent=c.n+' residues · '+c.blocks+' passages · '+(short?'12 seconds from 0:24':'Starts at '+c.start);
+ el('prev').disabled=i===0;el('next').disabled=i===data.length-1;
+ for(const b of list.children)b.setAttribute('aria-current',String(+b.value===i));
+}
+function play(i,at=start(i)){
+ setIndex(i);
+ sound.currentTime=at;
+ el('issue').textContent='';
+ sound.play().catch(e=>{if(e.name!=='AbortError')el('issue').textContent='Press play to hear this chapter.'});
+}
+function mode(change){
+ const i=sound.ended?0:index;
+ let t=sound.ended?0:sound.currentTime;
+ if(short!==change){
+   const offset=t-start(i);
+   t=change?12*i+(offset>=24 && offset<36?offset-24:0):data[i].start_seconds+24+offset;
+   short=change;
+   sound.pause();sound.src=short?el('clip').getAttribute('href'):'PDB-15-four-part.mp3';
+   el('whole').setAttribute('aria-pressed',String(!short));
+   el('short').setAttribute('aria-pressed',String(short));
+   for(const b of list.children)b.lastChild.textContent=short?mmss(+b.value*12):data[+b.value].start;
+   index=-1;
+ }
+ play(i,t);
+}
+data.forEach((c,i)=>{
+ const b=document.createElement('button');b.value=i;
+ const n=document.createElement('small'), name=document.createElement('b'), len=document.createElement('small'), count=document.createElement('small'), time=document.createElement('time');
+ n.textContent=String(i+1).padStart(2,'0');name.textContent=c.chain;
+ len.textContent=c.n+' residues';count.textContent=c.blocks+' passages';count.className='blocks';time.textContent=c.start;
+ b.append(n,name,len,count,time);b.onclick=()=>play(i);list.append(b);
+});
+sound.ontimeupdate=()=>{let i=0;while(i<data.length-1&&sound.currentTime>=start(i+1))i++;setIndex(i)};
+el('whole').onclick=()=>mode(false);el('short').onclick=()=>mode(true);
+el('prev').onclick=()=>play(index-1);el('next').onclick=()=>play(index+1);
+el('replay').onclick=()=>play(index);
+el('filter').oninput=e=>{
+ const q=e.target.value.trim().toUpperCase();
+ let n=0;
+ for(const b of list.children){
+   b.hidden=!data[+b.value].chain.includes(q);
+   if(!b.hidden)n++;
+ }
+ el('empty').hidden=!!n;
+};
+setIndex(0);
+</script>
+</body></html>

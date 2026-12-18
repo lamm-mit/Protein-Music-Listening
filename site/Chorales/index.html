@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bach and the four-part code · Listening guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 5vw 40px;max-width:1090px;font:16px/1.5 system-ui,sans-serif;color:#142c58}
+a{color:#2257a5;text-underline-offset:3px}
+nav,.line,.controls{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px}
+h1,h2{color:#080e25;font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(29px,4.4vw,48px);margin:26px 0 10px}
+h2{font-size:24px;margin:0}
+p{margin:6px 0;max-width:84ch}
+main,footer{margin-top:24px}
+button,input,select{font:inherit;color:#142c58;border:1px solid #8a9ec0;border-radius:4px;padding:8px 12px;background:white;min-height:42px}
+button,select{cursor:pointer}
+button:hover{background:#e0eaff}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #447bfa;outline-offset:2px}
+button[aria-pressed=true]{background:#142c58;color:white;border-color:#142c58}
+button:disabled{opacity:.42;cursor:default}
+#player{background:#f3f7ff;border-top:3px solid #2257a5;padding:20px 24px}
+#player .line{justify-content:space-between}
+#mode{font-size:15px;max-width:100%}
+#location{font-variant-numeric:tabular-nums;font-size:15px;color:#2257a5}
+#work{font:600 clamp(25px,4vw,36px)/1.2 Georgia,serif;margin:14px 0 3px;color:#080e25}
+#description{font-size:15px;min-height:24px}
+.controls{margin:14px 0 0;gap:8px}
+.controls button{flex:1}
+audio{width:100%;margin:12px 0 7px;display:block}
+#step{gap:6px;justify-content:flex-start}
+#step button{min-height:36px;font-size:14px;padding:5px 12px}
+#step span{font-size:14px;color:#556583;margin-left:auto}
+#library{margin-top:24px}
+#library .line{justify-content:space-between}
+#chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;max-height:365px;overflow:auto;margin-top:12px;border-bottom:1px solid #c7d7f1;padding:2px}
+#chapters button{display:grid;grid-template-columns:32px 1fr auto;align-items:center;width:100%;gap:6px;text-align:left;border:0;border-top:1px solid #c7d7f1;border-radius:0;font-size:15px;padding:10px 12px}
+#chapters button:focus-visible{outline-offset:-3px}
+#chapters button[aria-current=true]{background:#e0eaff;box-shadow:inset 4px 0 #2257a5;color:#080e25;font-weight:600}
+#chapters small{font-size:14px;font-variant-numeric:tabular-nums;color:#556583}
+#chapters [hidden], [hidden]{display:none!important}
+#filter{width:min(235px,100%);font-size:15px}
+footer{font-size:14px;color:#556583}
+footer .line{margin-bottom:14px}
+#issue{color:#142c58}
+@media(max-width:680px){
+body{padding:18px 4vw}#player{padding:14px}#chapters{grid-template-columns:1fr;max-height:290px}
+#mode,#filter{width:100%}#step span{margin-left:0;width:100%}.controls button{padding:8px 4px;font-size:15px}
+}
+</style></head>
+<body>
+<nav><a href="../index.html">← Listening guide</a><a href="../index.html#S23">Protein recordings S23–S25</a></nav>
+<header>
+<h1>Bach and the four-part code</h1>
+<p>Each pair keeps the same rhythm and sounding pitch classes. Switch between settings at the same beat to hear how the voices move.</p>
+</header>
+<main>
+<section id="player" aria-label="Compare settings">
+<div class="line"><select id="mode" aria-label="Comparison">
+<option value="all">80 passages · Full mixtapes</option>
+<option value="example">BWV 334 · Fig 13a · S21 and S22</option>
+<option value="first">Medley 1 · S26 and S27</option>
+</select>
+<span id="location"></span></div>
+<div id="work" aria-live="polite"></div><p id="description"></p>
+<div class="controls"><button id="left" aria-pressed="true">Bach original</button><button id="right" aria-pressed="false">Revoicing</button></div>
+<audio id="sound" controls preload="metadata" aria-label="Four-part chorales" src="Bach.mp3"></audio>
+<div id="step" class="line"><button id="prev">Previous</button><button id="repeat">Replay passage</button><button id="next">Next</button><span>Four voices · Piano · 80 bpm</span></div>
+<p id="issue" role="status"></p>
+</section>
+<section id="library">
+<div class="line"><h2>Passages</h2><input id="filter" type="search" aria-label="Search passages by BWV" placeholder="Find a BWV number"></div>
+<div id="chapters"></div><p id="empty" hidden>No matching passage.</p>
+</section>
+</main>
+<footer>
+<h2>Downloads</h2>
+<p class="line"><a href="Bach.mp3" download>Bach · 32:01</a><a href="Revoicings.mp3" download>Revoicings · 32:01</a><a href="tracklist.csv" download>Chapter times</a><a href="Scores.zip" download>MusicXML scores and sequences</a></p>
+<p>The two mixtapes follow the same eight medleys. The second uses the first of 64 revoicings of each medley. For the specific example in Fig 13a select BWV 334 from the comparison menu. Its second setting differs from the one in the mixtape.</p>
+<p>Each MusicXML file preserves the original instrument labels for decoding. The recordings use one piano for all four parts, with the same gain and velocity. Piano samples from GeneralUser GS by S. Christian Collins.</p>
+</footer>
+<script>
+const chapters=[{"number":1,"medley":1,"start_seconds":0,"time":"0:00","passage":"BWV 334","first":"12","original_rank":"82320","revoicing_rank":"7120"},{"number":2,"medley":1,"start_seconds":24,"time":"0:24","passage":"BWV 102.7","first":"16","original_rank":"74401","revoicing_rank":"70001"},{"number":3,"medley":1,"start_seconds":48,"time":"0:48","passage":"BWV 115.6","first":"8","original_rank":"59202","revoicing_rank":"36402"},{"number":4,"medley":1,"start_seconds":72,"time":"1:12","passage":"BWV 26.6","first":"8","original_rank":"13523","revoicing_rank":"114483"},{"number":5,"medley":1,"start_seconds":96,"time":"1:36","passage":"BWV 130.6","first":"0","original_rank":"55284","revoicing_rank":"70004"},{"number":6,"medley":1,"start_seconds":120,"time":"2:00","passage":"BWV 137.5","first":"0","original_rank":"142565","revoicing_rank":"65125"},{"number":7,"medley":1,"start_seconds":144,"time":"2:24","passage":"BWV 255","first":"0","original_rank":"11446","revoicing_rank":"102966"},{"number":8,"medley":1,"start_seconds":168,"time":"2:48","passage":"BWV 244.10","first":"0","original_rank":"134327","revoicing_rank":"17527"},{"number":9,"medley":1,"start_seconds":192,"time":"3:12","passage":"BWV 248.35-3","first":"12","original_rank":"3608","revoicing_rank":"28168"},{"number":10,"medley":1,"start_seconds":216,"time":"3:36","passage":"BWV 419","first":"0","original_rank":"109929","revoicing_rank":"130009"},{"number":11,"medley":2,"start_seconds":240,"time":"4:00","passage":"BWV 256","first":"0","original_rank":"66890","revoicing_rank":"125050"},{"number":12,"medley":2,"start_seconds":264,"time":"4:24","passage":"BWV 153.5","first":"16","original_rank":"44491","revoicing_rank":"104411"},{"number":13,"medley":2,"start_seconds":288,"time":"4:48","passage":"BWV 272","first":"16","original_rank":"148092","revoicing_rank":"52972"},{"number":14,"medley":2,"start_seconds":312,"time":"5:12","passage":"BWV 248.5","first":"16","original_rank":"43773","revoicing_rank":"80573"},{"number":15,"medley":2,"start_seconds":336,"time":"5:36","passage":"BWV 183.5","first":"16","original_rank":"149134","revoicing_rank":"140974"},{"number":16,"medley":2,"start_seconds":360,"time":"6:00","passage":"BWV 434","first":"0","original_rank":"28015","revoicing_rank":"126815"},{"number":17,"medley":2,"start_seconds":384,"time":"6:24","passage":"BWV 404","first":"1","original_rank":"145936","revoicing_rank":"56896"},{"number":18,"medley":2,"start_seconds":408,"time":"6:48","passage":"BWV 420","first":"8","original_rank":"50737","revoicing_rank":"58497"},{"number":19,"medley":2,"start_seconds":432,"time":"7:12","passage":"BWV 65.2","first":"16","original_rank":"49378","revoicing_rank":"92178"},{"number":20,"medley":2,"start_seconds":456,"time":"7:36","passage":"BWV 331","first":"8","original_rank":"90659","revoicing_rank":"41939"},{"number":21,"medley":3,"start_seconds":480,"time":"8:00","passage":"BWV 409","first":"12","original_rank":"22740","revoicing_rank":"66260"},{"number":22,"medley":3,"start_seconds":504,"time":"8:24","passage":"BWV 67.7","first":"0","original_rank":"115221","revoicing_rank":"51381"},{"number":23,"medley":3,"start_seconds":528,"time":"8:48","passage":"BWV 248.53-5","first":"0","original_rank":"132902","revoicing_rank":"71062"},{"number":24,"medley":3,"start_seconds":552,"time":"9:12","passage":"BWV 254","first":"12","original_rank":"114423","revoicing_rank":"114903"},{"number":25,"medley":3,"start_seconds":576,"time":"9:36","passage":"BWV 438","first":"0","original_rank":"128424","revoicing_rank":"36824"},{"number":26,"medley":3,"start_seconds":600,"time":"10:00","passage":"BWV 290","first":"0","original_rank":"5305","revoicing_rank":"136105"},{"number":27,"medley":3,"start_seconds":624,"time":"10:24","passage":"BWV 1.6","first":"2","original_rank":"3306","revoicing_rank":"101146"},{"number":28,"medley":3,"start_seconds":648,"time":"10:48","passage":"BWV 244.37","first":"0","original_rank":"4507","revoicing_rank":"78027"},{"number":29,"medley":3,"start_seconds":672,"time":"11:12","passage":"BWV 244.54","first":"0","original_rank":"118828","revoicing_rank":"145468"},{"number":30,"medley":3,"start_seconds":696,"time":"11:36","passage":"BWV 83.5","first":"0","original_rank":"106669","revoicing_rank":"124509"},{"number":31,"medley":4,"start_seconds":720,"time":"12:00","passage":"BWV 308","first":"8","original_rank":"130270","revoicing_rank":"138910"},{"number":32,"medley":4,"start_seconds":744,"time":"12:24","passage":"BWV 259","first":"16","original_rank":"76991","revoicing_rank":"108991"},{"number":33,"medley":4,"start_seconds":768,"time":"12:48","passage":"BWV 415","first":"0","original_rank":"120912","revoicing_rank":"122512"},{"number":34,"medley":4,"start_seconds":792,"time":"13:12","passage":"BWV 330","first":"3","original_rank":"59553","revoicing_rank":"91553"},{"number":35,"medley":4,"start_seconds":816,"time":"13:36","passage":"BWV 248.12-2","first":"16","original_rank":"41954","revoicing_rank":"70994"},{"number":36,"medley":4,"start_seconds":840,"time":"14:00","passage":"BWV 248.9-s","first":"0","original_rank":"104595","revoicing_rank":"20355"},{"number":37,"medley":4,"start_seconds":864,"time":"14:24","passage":"BWV 248.28","first":"8","original_rank":"1476","revoicing_rank":"52196"},{"number":38,"medley":4,"start_seconds":888,"time":"14:48","passage":"BWV 145-a","first":"16","original_rank":"112037","revoicing_rank":"13157"},{"number":39,"medley":4,"start_seconds":912,"time":"15:12","passage":"BWV 40.3","first":"12","original_rank":"20358","revoicing_rank":"36278"},{"number":40,"medley":4,"start_seconds":936,"time":"15:36","passage":"BWV 89.6","first":"16","original_rank":"80119","revoicing_rank":"112039"},{"number":41,"medley":5,"start_seconds":960,"time":"16:00","passage":"BWV 271","first":"0","original_rank":"48040","revoicing_rank":"95720"},{"number":42,"medley":5,"start_seconds":984,"time":"16:24","passage":"BWV 48.7","first":"12","original_rank":"58281","revoicing_rank":"34521"},{"number":43,"medley":5,"start_seconds":1008,"time":"16:48","passage":"BWV 44.7","first":"0","original_rank":"156602","revoicing_rank":"75802"},{"number":44,"medley":5,"start_seconds":1032,"time":"17:12","passage":"BWV 164.6","first":"0","original_rank":"72683","revoicing_rank":"72203"},{"number":45,"medley":5,"start_seconds":1056,"time":"17:36","passage":"BWV 122.6","first":"0","original_rank":"102524","revoicing_rank":"45964"},{"number":46,"medley":5,"start_seconds":1080,"time":"18:00","passage":"BWV 6.6","first":"1","original_rank":"113005","revoicing_rank":"27405"},{"number":47,"medley":5,"start_seconds":1104,"time":"18:24","passage":"BWV 114.7","first":"8","original_rank":"82926","revoicing_rank":"67246"},{"number":48,"medley":5,"start_seconds":1128,"time":"18:48","passage":"BWV 245.26","first":"0","original_rank":"58207","revoicing_rank":"24207"},{"number":49,"medley":5,"start_seconds":1152,"time":"19:12","passage":"BWV 244.32","first":"12","original_rank":"82848","revoicing_rank":"19328"},{"number":50,"medley":5,"start_seconds":1176,"time":"19:36","passage":"BWV 417","first":"16","original_rank":"127809","revoicing_rank":"150129"},{"number":51,"medley":6,"start_seconds":1200,"time":"20:00","passage":"BWV 36.8-2","first":"0","original_rank":"100930","revoicing_rank":"67890"},{"number":52,"medley":6,"start_seconds":1224,"time":"20:24","passage":"BWV 258","first":"0","original_rank":"149171","revoicing_rank":"88451"},{"number":53,"medley":6,"start_seconds":1248,"time":"20:48","passage":"BWV 244.25","first":"0","original_rank":"35252","revoicing_rank":"88292"},{"number":54,"medley":6,"start_seconds":1272,"time":"21:12","passage":"BWV 110.7","first":"0","original_rank":"159653","revoicing_rank":"293"},{"number":55,"medley":6,"start_seconds":1296,"time":"21:36","passage":"BWV 168.6","first":"0","original_rank":"113494","revoicing_rank":"124134"},{"number":56,"medley":6,"start_seconds":1320,"time":"22:00","passage":"BWV 244.3","first":"0","original_rank":"158695","revoicing_rank":"156935"},{"number":57,"medley":6,"start_seconds":1344,"time":"22:24","passage":"BWV 91.6","first":"0","original_rank":"91256","revoicing_rank":"30616"},{"number":58,"medley":6,"start_seconds":1368,"time":"22:48","passage":"BWV 268","first":"0","original_rank":"14617","revoicing_rank":"42777"},{"number":59,"medley":6,"start_seconds":1392,"time":"23:12","passage":"BWV 248.59-6","first":"0","original_rank":"129738","revoicing_rank":"119978"},{"number":60,"medley":6,"start_seconds":1416,"time":"23:36","passage":"BWV 144.3","first":"0","original_rank":"99419","revoicing_rank":"112459"},{"number":61,"medley":7,"start_seconds":1440,"time":"24:00","passage":"BWV 59.3","first":"25","original_rank":"24140","revoicing_rank":"68140"},{"number":62,"medley":7,"start_seconds":1464,"time":"24:24","passage":"BWV 112.5-sc","first":"0","original_rank":"67181","revoicing_rank":"76541"},{"number":63,"medley":7,"start_seconds":1488,"time":"24:48","passage":"BWV 252","first":"0","original_rank":"74702","revoicing_rank":"101022"},{"number":64,"medley":7,"start_seconds":1512,"time":"25:12","passage":"BWV 248.23-s","first":"0","original_rank":"148783","revoicing_rank":"43663"},{"number":65,"medley":7,"start_seconds":1536,"time":"25:36","passage":"BWV 332","first":"0","original_rank":"20784","revoicing_rank":"155824"},{"number":66,"medley":7,"start_seconds":1560,"time":"26:00","passage":"BWV 79.6","first":"0","original_rank":"86705","revoicing_rank":"28305"},{"number":67,"medley":7,"start_seconds":1584,"time":"26:24","passage":"BWV 337","first":"0","original_rank":"126946","revoicing_rank":"155026"},{"number":68,"medley":7,"start_seconds":1608,"time":"26:48","passage":"BWV 399","first":"0","original_rank":"62227","revoicing_rank":"18627"},{"number":69,"medley":7,"start_seconds":1632,"time":"27:12","passage":"BWV 363","first":"0","original_rank":"12868","revoicing_rank":"158308"},{"number":70,"medley":7,"start_seconds":1656,"time":"27:36","passage":"BWV 369","first":"0","original_rank":"45429","revoicing_rank":"9109"},{"number":71,"medley":8,"start_seconds":1680,"time":"28:00","passage":"BWV 248.46-5","first":"16","original_rank":"49190","revoicing_rank":"53590"},{"number":72,"medley":8,"start_seconds":1704,"time":"28:24","passage":"BWV 139.6","first":"16","original_rank":"139511","revoicing_rank":"23431"},{"number":73,"medley":8,"start_seconds":1728,"time":"28:48","passage":"BWV 352","first":"16","original_rank":"156392","revoicing_rank":"149112"},{"number":74,"medley":8,"start_seconds":1752,"time":"29:12","passage":"BWV 376","first":"8","original_rank":"82473","revoicing_rank":"18153"},{"number":75,"medley":8,"start_seconds":1776,"time":"29:36","passage":"BWV 86.6","first":"0","original_rank":"54634","revoicing_rank":"72474"},{"number":76,"medley":8,"start_seconds":1800,"time":"30:00","passage":"BWV 9.7","first":"0","original_rank":"143435","revoicing_rank":"26715"},{"number":77,"medley":8,"start_seconds":1824,"time":"30:24","passage":"BWV 153.1","first":"8","original_rank":"138556","revoicing_rank":"7596"},{"number":78,"medley":8,"start_seconds":1848,"time":"30:48","passage":"BWV 179.6","first":"4","original_rank":"124477","revoicing_rank":"34077"},{"number":79,"medley":8,"start_seconds":1872,"time":"31:12","passage":"BWV 323","first":"12","original_rank":"109678","revoicing_rank":"33438"},{"number":80,"medley":8,"start_seconds":1896,"time":"31:36","passage":"BWV 324","first":"10","original_rank":"84799","revoicing_rank":"36239"}];
+const el=id=>document.getElementById(id);
+const sound=el('sound'), mode=el('mode'), list=el('chapters'), filter=el('filter');
+const sets={
+ all:['Bach.mp3','Revoicings.mp3',80],
+ first:['../S26_audio.mp3','../S27_audio.mp3',10],
+ example:['../S21_audio.mp3','../S22_audio.mp3',1]
+};
+let side=0, index=-1;
+function choose(i){
+ if(index===i)return;
+ index=i;
+ const chapter=chapters[i], fig=mode.value==='example', count=sets[mode.value][2];
+ el('work').textContent=chapter.passage;
+ el('location').textContent=fig?'25 pitches change in 153 attacks':'Medley '+chapter.medley+' · Passage '+(i+1)+' of '+count;
+ el('description').textContent=fig?'At 0:03 the soprano plays D in the original (RIES) and B♭ in the revoicing (WGMC).':'This 32-beat passage starts at '+chapter.time+' and lasts 24 seconds.';
+ el('prev').disabled=i===0;el('next').disabled=i===count-1;
+ el('library').hidden=fig;
+ el('prev').hidden=el('next').hidden=fig;
+ el('repeat').textContent=fig?'Replay BWV 334':'Replay passage';
+ for(const b of list.children)b.setAttribute('aria-current',String(+b.value===i));
+}
+function play(at){
+ sound.currentTime=at;
+ el('issue').textContent='';
+ sound.play().catch(e=>{if(e.name!=='AbortError')el('issue').textContent='Press play to hear this passage.'});
+}
+function swap(s,reset=false){
+ const t=reset||sound.ended?0:sound.currentTime;
+ side=s;
+ el('left').setAttribute('aria-pressed',String(!s));
+ el('right').setAttribute('aria-pressed',String(!!s));
+ const src=sets[mode.value][s];
+ if(sound.getAttribute('src')!==src){sound.pause();sound.src=src}
+ sound.setAttribute('aria-label',s?'Revoicing':'Bach original');
+ choose(Math.min(sets[mode.value][2]-1,Math.floor(t/24)));
+ play(t);
+}
+function filterList(){
+ const q=filter.value.trim().toLowerCase();
+ let n=0;
+ for(const b of list.children){
+   b.hidden=+b.value>=sets[mode.value][2]||!chapters[+b.value].passage.toLowerCase().includes(q);
+   if(!b.hidden)n++;
+ }
+ el('empty').hidden=!!n;
+}
+chapters.forEach((c,i)=>{
+ const b=document.createElement('button');b.value=i;
+ const number=document.createElement('small'), name=document.createElement('span'), time=document.createElement('small');
+ number.textContent=String(c.number).padStart(2,'0');name.textContent=c.passage;time.textContent=c.time;
+ b.append(number,name,time); b.onclick=()=>{choose(i);play(c.start_seconds)};list.append(b);
+});
+sound.ontimeupdate=()=>choose(Math.min(sets[mode.value][2]-1,Math.floor(sound.currentTime/24)));
+el('left').onclick=()=>swap(0);el('right').onclick=()=>swap(1);
+el('prev').onclick=()=>play((index-1)*24);el('next').onclick=()=>play((index+1)*24);
+el('repeat').onclick=()=>play(index*24);
+mode.onchange=()=>{filter.value='';filterList();index=-1;list.scrollTop=0;swap(side,true)};
+filter.oninput=filterList;
+if(location.hash==='#example'){mode.value='example';sound.src=sets.example[0]}
+filterList();choose(0);
+</script>
+</body></html>
