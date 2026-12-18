@@ -60,7 +60,9 @@ footer{padding:1em 0} @media(max-width:600px){#compare{padding:12px}button{paddi
 <script>
 document.addEventListener('play',event=>{for(const t of document.querySelectorAll('audio')) if(t!==event.target) t.pause()},true);
 const ab=document.getElementById('comparison'), now=document.getElementById('playing');
-document.getElementById('cue').onclick=()=>{ab.currentTime=10;ab.play()};
+document.getElementById('cue').onclick=()=>{ab.currentTime=10;ab.play().catch(e=>{
+  if(e.name!=='AbortError') now.textContent='Press play to hear this passage.'
+})};
 function choose(group,label,url,selected=false){
   const button=document.createElement('button');
   button.textContent=label; button.setAttribute('aria-pressed',String(selected));
@@ -70,7 +72,7 @@ function choose(group,label,url,selected=false){
       const offset=ab.ended||ab.currentTime>=48?0:ab.currentTime;
       ab.pause(); ab.src=url; ab.currentTime=offset;
     }
-    for(const b of document.querySelectorAll('#compare button')) b.setAttribute('aria-pressed',String(b===button));
+    for(const b of document.querySelectorAll('#compare .choices button')) b.setAttribute('aria-pressed',String(b===button));
     now.textContent=label; ab.play().catch(e=>{if(e.name!=='AbortError') now.textContent=label+' - Press play to start.'});
   }
 }
