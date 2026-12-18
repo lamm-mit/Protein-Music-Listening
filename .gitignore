@@ -1,0 +1,11 @@
+.DS_Store
+/site/mixtape/128-proteins.mp3
+/128-proteins.tmp.mp3
+*.wav
+*.m4a
+*.tex
+*.pdf
+__pycache__/
+/site/proteins/PDB-15-four-part.mp3
+/site/Chorales/Bach.mp3
+/site/Chorales/Revoicings.mp3
