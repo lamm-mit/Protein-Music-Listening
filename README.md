@@ -40,4 +40,6 @@ Open [the local guide](http://127.0.0.1:8000/) or open site/index.html directly 
 
 ## Deployment
 
-The [Publish listening site workflow](.github/workflows/pages.yml) runs manually. It fetches the four large files from the versioned release, checks all 51 files against SHA256SUMS, validates chapters and score archives, and publishes only the site directory to GitHub Pages. The relative audio paths work on the web and offline. Future audio changes should use a new release tag and an updated manifest so older editions remain reproducible.
+The [Publish listening site workflow](.github/workflows/pages.yml) runs manually. By default it fetches the four large files from the versioned release, checks all 51 files against SHA256SUMS, validates chapters and score archives, and publishes only the site directory to GitHub Pages. The relative audio paths work on the web and offline. Future audio changes should use a new release tag and an updated manifest so older editions remain reproducible.
+
+For a lighter offline copy, run `python3 tools/preview.py` in a fresh clone. The preview folder includes all 28 samples, the score downloads and the short listening comparisons. The optional samples_only workflow input publishes this edition at the same address.

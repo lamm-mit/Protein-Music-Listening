@@ -1,6 +1,11 @@
 name: Publish listening site
 on:
   workflow_dispatch:
+    inputs:
+      samples_only:
+        description: Publish the 28 samples and short previews without long mixes
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -14,7 +19,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Assemble samples without release assets
+        if: inputs.samples_only
+        run: python3 tools/preview.py
       - name: Fetch continuous audio
+        if: inputs.samples_only == false
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -23,10 +32,11 @@ jobs:
           gh release download audio-v1 --pattern 'PDB-15-four-part.mp3' --dir site/proteins
           gh release download audio-v1 --pattern 'Bach.mp3' --pattern 'Revoicings.mp3' --dir site/Chorales
       - name: Check release audio and site
+        if: inputs.samples_only == false
         run: python3 tools/check.py
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: site
+          path: ${{ inputs.samples_only && 'preview' || 'site' }}
   publish:
     needs: package
     runs-on: ubuntu-latest
